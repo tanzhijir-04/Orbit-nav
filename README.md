@@ -1,6 +1,6 @@
 # Orbit Nav
 
-面向开发者与内容创作者的工作台式浏览器导航页。Orbit Nav 把精选工具、个人工作流、书签和灵感发现放在一个快速、克制的首页里。
+面向开发者与内容创作者的工作台式浏览器导航页。Orbit Nav 把精选工具、个人工作流和书签放在一个快速、克制的首页里。
 
 > A workbench-first browser start page for developers and creators.
 

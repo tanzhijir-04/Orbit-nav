@@ -6,7 +6,7 @@
 
 ## 一句话定位
 
-Orbit Nav 是面向开发者与内容创作者的工作台式浏览器导航页：以常用工具入口为主，辅以工作流、书签和轻量灵感发现。
+Orbit Nav 是面向开发者与内容创作者的工作台式浏览器导航页：以常用工具入口、工作流和书签为主。
 
 ## 已确认的产品决策
 
@@ -16,7 +16,7 @@ Orbit Nav 是面向开发者与内容创作者的工作台式浏览器导航页�
 - MVP 不需要账号和云端数据库
 - 用户配置保存在浏览器 `localStorage`，键名为 `orbit-nav:v1`
 - 默认分类：Build、Design、AI、Publish、Data、Read
-- 发现内容：MVP 使用静态精选卡片，暂不接 RSS/API
+- 发现内容：当前已暂停，不展示静态精选卡片，也暂不接 RSS/API
 - 产品名：Orbit Nav
 - 仓库名：`Orbit-nav`
 
@@ -59,7 +59,6 @@ React/Vite 静态页面 → /api/* → Rust + workers-rs + Wasm Worker
 - 18 个精选工具入口
 - 搜索和分类筛选
 - 工作台式工具卡片网格
-- 静态“今天值得看”发现区
 - 添加、编辑、删除自定义入口
 - 隐藏和恢复默认入口
 - 上移/下移排序
@@ -75,7 +74,7 @@ React/Vite 静态页面 → /api/* → Rust + workers-rs + Wasm Worker
 | --- | --- |
 | `src/App.tsx` | 页面状态和主布局 |
 | `src/styles.css` | 全局视觉样式 |
-| `src/data/catalog.json` | 精选默认入口和推荐内容 |
+| `src/data/catalog.json` | 精选默认入口 |
 | `src/lib/storage.ts` | 本地配置读写、导入导出校验 |
 | `src/lib/mergeCatalog.ts` | 默认目录和用户覆盖层合并 |
 | `src/hooks/useLocalOverrides.ts` | 本地编辑状态管理 |
