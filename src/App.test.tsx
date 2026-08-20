@@ -9,6 +9,6 @@ describe('Orbit Nav', () => {
     expect(screen.getByText('工具轨道')).toBeInTheDocument()
     expect(screen.getByRole('textbox', { name: '搜索工具、书签和灵感' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '打开 GitHub' })).toBeInTheDocument()
-    expect(screen.getByText('今天值得看')).toBeInTheDocument()
+    expect(screen.queryByText('今天值得看')).not.toBeInTheDocument()
   })
 })

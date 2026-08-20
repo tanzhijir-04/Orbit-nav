@@ -11,5 +11,5 @@ export function mergeCatalog(document: CatalogDocument, overrides: UserOverrides
   const ordered = overrides.order.map(id => byId.get(id)).filter((item): item is CatalogItem => Boolean(item))
   const used = new Set(ordered.map(item => item.id))
   const items = [...ordered, ...all.filter(item => !used.has(item.id))]
-  return { items, categories: [...new Set(items.map(item => item.category))], recommendations: document.recommendations }
+  return { items, categories: [...new Set(items.map(item => item.category))] }
 }

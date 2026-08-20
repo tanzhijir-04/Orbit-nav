@@ -19,10 +19,5 @@
     {"id":"notion","name":"Notion","url":"https://www.notion.so","category":"Read","tags":["笔记","知识库"],"description":"笔记、文档与个人知识库","icon":"N","featured":true},
     {"id":"readwise","name":"Readwise","url":"https://readwise.io","category":"Read","tags":["阅读","高亮"],"description":"把高亮变成长期记忆","icon":"▤"},
     {"id":"mdn","name":"MDN","url":"https://developer.mozilla.org","category":"Read","tags":["文档","Web"],"description":"Web 平台权威开发文档","icon":"⌬"}
-  ],
-  "recommendations": [
-    {"id":"r1","title":"AI coding agents 正在改变个人开发流程","source":"Orbit Signal","summary":"从需求拆解到部署，重新设计你的个人开发循环。","url":"https://developer.mozilla.org/en-US/docs/Web"},
-    {"id":"r2","title":"给创作者的轻量内容复盘模板","source":"Creator Notes","summary":"用 15 分钟回看一周内容，找到真正有效的信号。","url":"https://readwise.io"},
-    {"id":"r3","title":"Cloudflare Workers 入门路径","source":"Edge Dispatch","summary":"从静态站点到边缘函数的最短实践路线。","url":"https://developers.cloudflare.com/workers/"}
   ]
 }

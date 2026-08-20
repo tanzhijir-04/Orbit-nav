@@ -6,7 +6,7 @@ import type { CatalogDocument } from '../types/catalog'
 const document: CatalogDocument = { version: 1, items: [
   { id: 'github', name: 'GitHub', url: 'https://github.com', category: 'Build', tags: ['代码'], description: 'code', icon: '⌘' },
   { id: 'figma', name: 'Figma', url: 'https://figma.com', category: 'Design', tags: ['设计'], description: 'design', icon: '◈' }
-], recommendations: [] }
+] }
 
 describe('catalog data layer', () => {
   it('returns curated items in catalog order without overrides', () => {

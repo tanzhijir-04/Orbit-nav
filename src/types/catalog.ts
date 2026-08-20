@@ -12,6 +12,5 @@ export type CatalogItem = {
   featured?: boolean
 }
 
-export type Recommendation = { id: string; title: string; source: string; summary: string; url: string }
-export type CatalogDocument = { version: number; items: CatalogItem[]; recommendations: Recommendation[] }
+export type CatalogDocument = { version: number; items: CatalogItem[] }
 export type UserOverrides = { hidden: string[]; custom: CatalogItem[]; order: string[] }
