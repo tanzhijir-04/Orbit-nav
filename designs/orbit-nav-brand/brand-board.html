@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit Nav / 轨迹 — Brand Board</title>
+  <style>
+    :root {
+      --ink: #101828;
+      --ink-2: #16233a;
+      --paper: #f7f8fa;
+      --paper-2: #eef1f6;
+      --line: #d8dde7;
+      --muted: #718097;
+      --blue: #5b5cff;
+      --blue-2: #8081ff;
+      --lime: #c8f56a;
+      --white: #ffffff;
+      --shadow: 0 20px 60px rgba(16, 24, 40, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif;
+      letter-spacing: -.018em;
+      overflow-x: clip;
+    }
+    button { font: inherit; }
+    .page { min-height: 100vh; }
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      border-bottom: 1px solid rgba(216, 221, 231, .8);
+      background: rgba(247, 248, 250, .86);
+      backdrop-filter: blur(18px);
+    }
+    .topbrand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+    .topbrand .micro-mark { width: 28px; height: 28px; }
+    .topbrand span { font-size: 15px; }
+    .topbrand small { color: var(--muted); font-weight: 500; font-size: 12px; margin-left: 3px; }
+    .toolbar { display: flex; align-items: center; gap: 8px; }
+    .tool-btn {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.66);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .tool-btn:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
+    .tool-btn.active { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    .shell { max-width: 1240px; margin: 0 auto; padding: 52px 32px 80px; }
+    .eyebrow { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .intro { display: flex; justify-content: space-between; align-items: end; gap: 36px; margin-bottom: 34px; }
+    h1 { font-size: clamp(38px, 6vw, 74px); line-height: .96; letter-spacing: -.06em; margin: 12px 0 14px; font-weight: 760; }
+    .intro p { max-width: 470px; line-height: 1.72; color: var(--muted); font-size: 15px; margin: 0 0 6px; }
+    .board {
+      background: var(--ink);
+      border-radius: 28px;
+      color: var(--white);
+      padding: 34px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .board:before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .32;
+      background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(120deg, black, transparent 74%);
+    }
+    .board-inner { position: relative; z-index: 1; }
+    .hero-row { display: grid; grid-template-columns: 1.3fr .7fr; gap: 28px; align-items: stretch; }
+    .hero-panel { min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 8px 6px; }
+    .hero-panel .hero-copy { display: flex; align-items: center; gap: 28px; }
+    .hero-title { font-size: clamp(44px, 7vw, 88px); line-height: .9; letter-spacing: -.075em; font-weight: 760; }
+    .hero-title .dot { color: var(--lime); }
+    .cn { display: block; font-size: 24px; line-height: 1; letter-spacing: .28em; margin-top: 18px; color: #d7dbe5; font-weight: 500; }
+    .tagline { color: #aeb8ca; font-size: 11px; text-transform: uppercase; letter-spacing: .28em; }
+    .hero-side { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .section-label { display: flex; align-items: center; gap: 10px; color: #aeb8ca; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .section-label:after { content: ""; height: 1px; flex: 1; background: rgba(255,255,255,.18); }
+    .hero-side p { color: #e5e8ee; line-height: 1.65; font-size: 14px; margin: 0; }
+    .lockup { display: flex; align-items: center; gap: 14px; }
+    .lockup .mini-name { font-size: 16px; font-weight: 650; }
+    .lockup .mini-cn { color: #aeb8ca; font-size: 12px; margin-top: 4px; }
+    .mark {
+      width: 180px; height: 180px; border-radius: 48px; flex: 0 0 auto; position: relative;
+      background: linear-gradient(145deg, #6768ff, #4142e8); box-shadow: 0 18px 40px rgba(91,92,255,.38);
+      display: grid; place-items: center;
+    }
+    .mark.dark { background: var(--ink); border: 1px solid rgba(255,255,255,.18); box-shadow: none; }
+    .mark.small { width: 56px; height: 56px; border-radius: 17px; }
+    .mark.tiny { width: 30px; height: 30px; border-radius: 9px; }
+    .orbit { width: 70%; height: 42%; border: 4px solid rgba(255,255,255,.94); border-radius: 50%; transform: rotate(-24deg); position: relative; }
+    .mark.small .orbit { border-width: 2px; }
+    .mark.tiny .orbit { border-width: 1.5px; }
+    .orbit:before { content: ""; position: absolute; width: 15%; height: 26%; border-radius: 50%; left: -8%; bottom: -14%; background: var(--white); }
+    .spark { position: absolute; right: 2%; top: -14%; width: 20%; height: 34%; background: var(--lime); clip-path: polygon(50% 0, 61% 37%, 100% 50%, 61% 62%, 50% 100%, 38% 62%, 0 50%, 38% 37%); }
+    .grid { display: grid; gap: 18px; margin-top: 18px; }
+    .grid.two { grid-template-columns: 1fr 1fr; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .panel { background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .panel.dark-panel { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); color: var(--white); }
+    .panel-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 720; margin-bottom: 22px; }
+    .panel-title small { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; }
+    .dark-panel .panel-title small { color: #aeb8ca; }
+    .construction { height: 224px; display: grid; place-items: center; background: #f7f8fa; border: 1px dashed var(--line); border-radius: 14px; position: relative; overflow: hidden; }
+    .construction:before, .construction:after { content: ""; position: absolute; border: 1px dashed #cad1de; border-radius: 50%; width: 300px; height: 120px; transform: rotate(-24deg); }
+    .construction:after { width: 210px; height: 90px; }
+    .construction .mark { width: 126px; height: 126px; border-radius: 36px; box-shadow: none; }
+    .construction .orbit { border-color: #7a8495; }
+    .construction .orbit:before { background: #7a8495; }
+    .construction .spark { background: #7a8495; }
+    .size-row { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-top: 22px; }
+    .size { display: grid; justify-items: center; gap: 10px; color: var(--muted); font-size: 11px; }
+    .size .mark { box-shadow: none; }
+    .size .mark.s256 { width: 82px; height: 82px; border-radius: 24px; }
+    .size .mark.s128 { width: 60px; height: 60px; border-radius: 18px; }
+    .size .mark.s64 { width: 42px; height: 42px; border-radius: 13px; }
+    .size .mark.s32 { width: 28px; height: 28px; border-radius: 9px; }
+    .size .mark .orbit { border-width: 3px; }
+    .size .mark.s64 .orbit, .size .mark.s32 .orbit { border-width: 2px; }
+    .mono-row { display: flex; gap: 14px; align-items: center; }
+    .mono { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 18px; }
+    .mono .mark { width: 72px; height: 72px; border-radius: 18px; background: var(--ink); box-shadow: none; }
+    .mono.light .mark { background: #e5e8ee; }
+    .mono.white .mark { background: #05070c; }
+    .mono.light .orbit { border-color: var(--ink); }
+    .mono.light .orbit:before { background: var(--ink); }
+    .mono.light .spark { background: var(--ink); }
+    .mono.white .spark { background: var(--white); }
+    .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .swatch { display: grid; gap: 9px; }
+    .swatch-chip { height: 68px; border-radius: 13px; border: 1px solid rgba(16,24,40,.07); cursor: pointer; transition: transform .2s ease; }
+    .swatch-chip:hover { transform: translateY(-3px); }
+    .swatch strong { font-size: 11px; }
+    .swatch span { color: var(--muted); font: 10px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .browser-demo { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #f0f2f6; }
+    .browser-top { height: 38px; display: flex; gap: 7px; align-items: center; padding: 0 12px; background: #e5e8ee; }
+    .traffic { width: 8px; height: 8px; border-radius: 50%; background: #ff6059; box-shadow: 14px 0 #ffbd44, 28px 0 #28c840; margin-right: 26px; }
+    .tab { height: 25px; display: flex; align-items: center; gap: 7px; background: #fff; border-radius: 7px 7px 0 0; padding: 0 10px; font-size: 11px; color: var(--ink); min-width: 145px; }
+    .urlbar { margin: 11px 14px 14px; background: white; border: 1px solid #d8dde7; border-radius: 10px; height: 34px; display: flex; align-items: center; gap: 9px; padding: 0 11px; color: #718097; font-size: 11px; }
+    .urlbar b { color: var(--ink); font-weight: 550; }
+    .wordmark { display: flex; align-items: baseline; gap: 13px; padding: 25px 0 16px; border-bottom: 1px solid var(--line); }
+    .wordmark .english { font-size: 42px; letter-spacing: -.07em; font-weight: 760; }
+    .wordmark .english i { color: var(--blue); font-style: normal; }
+    .wordmark .chinese { color: var(--muted); font-size: 19px; letter-spacing: .28em; }
+    .notes { display: flex; gap: 16px; color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 18px; }
+    .notes span { color: var(--blue); font-weight: 800; }
+    .footer { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-top: 22px; }
+    body.dark { --paper: #0e1524; --paper-2: #152035; --ink: #f7f8fa; --line: #29354a; --muted: #9aa8bd; --white: #16233a; --shadow: 0 20px 60px rgba(0,0,0,.34); }
+    body.dark .topbar { background: rgba(14,21,36,.84); border-color: #29354a; }
+    body.dark .tool-btn { background: rgba(22,35,58,.72); color: var(--ink); border-color: #29354a; }
+    body.dark .tool-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    body.dark .panel { background: #16233a; }
+    body.dark .construction { background: #101828; border-color: #29354a; }
+    body.dark .construction:before, body.dark .construction:after { border-color: #33415a; }
+    body.dark .browser-demo { background: #101828; border-color: #29354a; }
+    body.dark .browser-top { background: #16233a; }
+    body.dark .tab, body.dark .urlbar { background: #1c2b44; color: #e5e8ee; border-color: #33415a; }
+    @media (max-width: 820px) {
+      .topbar { padding: 0 20px; }
+      .shell { padding: 34px 18px 52px; }
+      .intro { display: block; }
+      .intro p { margin-top: 20px; }
+      .board { padding: 22px; border-radius: 22px; }
+      .hero-row, .grid.two, .grid.three { grid-template-columns: 1fr; }
+      .hero-panel { min-height: 290px; }
+      .hero-panel .hero-copy { gap: 18px; }
+      .mark { width: 130px; height: 130px; border-radius: 36px; }
+      .wordmark { display: block; }
+      .wordmark .chinese { display: block; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="topbrand"><span class="mark tiny"><span class="orbit"><i class="spark"></i></span></span><span>Orbit Nav <small>/ 轨迹</small></span></div>
+      <div class="toolbar"><button class="tool-btn active" data-mode="light">Light</button><button class="tool-btn" data-mode="dark">Dark</button></div>
+    </header>
+
+    <main class="shell">
+      <section class="intro">
+        <div><div class="eyebrow">Brand direction 01 · orbit waypoint</div><h1>Find your<br />next <em>move.</em></h1></div>
+        <p>Orbit Nav 是一个给开发者与内容创作者的工作台式导航页。<br />这套视觉把“常用工具”变成围绕个人节奏运行的轨道。</p>
+      </section>
+
+      <section class="board">
+        <div class="board-inner">
+          <div class="hero-row">
+            <div class="hero-panel">
+              <div class="section-label">Primary identity</div>
+              <div class="hero-copy"><div class="mark"><span class="orbit"><i class="spark"></i></span></div><div class="hero-title">Orbit<br />Nav<span class="dot">.</span><span class="cn">轨迹</span></div></div>
+              <div class="tagline">Find · Organize · Move forward</div>
+            </div>
+            <div class="hero-side"><div class="section-label">Brand thought</div><p>不是把一切塞进一个列表，而是让工具围绕你当前的目标排布。<br /><br /><strong>轨迹</strong>：有方向，但不僵硬；有秩序，但仍然允许探索。</p><div class="lockup"><span class="mark small dark"><span class="orbit"><i class="spark"></i></span></span><div><div class="mini-name">Orbit Nav</div><div class="mini-cn">开发者与创作者的起始页</div></div></div></div>
+          </div>
+
+          <div class="grid two">
+            <section class="panel"><div class="panel-title">Symbol construction <small>01 / mark</small></div><div class="construction"><span class="mark"><span class="orbit"><i class="spark"></i></span></span></div><div class="notes"><div><span>01</span> 轨道：工作流的连续运动</div><div><span>02</span> 航点：此刻要去的地方</div></div></section>
+            <section class="panel"><div class="panel-title">App icon system <small>02 / scale</small></div><div class="size-row"><div class="size"><span class="mark s256"><span class="orbit"><i class="spark"></i></span></span><b>256 × 256</b></div><div class="size"><span class="mark s128"><span class="orbit"><i class="spark"></i></span></span><b>128 × 128</b></div><div class="size"><span class="mark s64"><span class="orbit"><i class="spark"></i></span></span><b>64 × 64</b></div><div class="size"><span class="mark s32"><span class="orbit"><i class="spark"></i></span></span><b>32 × 32</b></div></div><div class="notes"><div><span>Tip</span> 小尺寸保留一条清晰轨道与一个高对比航点。</div></div></section>
+          </div>
+
+          <div class="grid three">
+            <section class="panel"><div class="panel-title">Monochrome <small>03 / utility</small></div><div class="mono-row"><div class="mono"><span class="mark"><span class="orbit"><i class="spark"></i></span></span></div><div class="mono light"><span class="mark"><span class="orbit"><i class="spark"></i></span></span></div><div class="mono white"><span class="mark"><span class="orbit"><i class="spark"></i></span></span></div></div></section>
+            <section class="panel"><div class="panel-title">Color palette <small>04 / tone</small></div><div class="swatches"><div class="swatch"><div class="swatch-chip" style="background:#101828"></div><strong>Midnight</strong><span>#101828</span></div><div class="swatch"><div class="swatch-chip" style="background:#F7F8FA"></div><strong>Cloud</strong><span>#F7F8FA</span></div><div class="swatch"><div class="swatch-chip" style="background:#5B5CFF"></div><strong>Cobalt</strong><span>#5B5CFF</span></div><div class="swatch"><div class="swatch-chip" style="background:#C8F56A"></div><strong>Lime</strong><span>#C8F56A</span></div><div class="swatch"><div class="swatch-chip" style="background:#D8DDE7"></div><strong>Mist</strong><span>#D8DDE7</span></div></div></section>
+            <section class="panel"><div class="panel-title">Wordmark <small>05 / voice</small></div><div class="wordmark"><span class="english">Orbit Nav<span class="dot">.</span></span><span class="chinese">轨迹</span></div><div class="notes"><div><span>Voice</span> 简洁、明确、有一点向前的动势。</div></div></section>
+          </div>
+
+          <section class="panel" style="margin-top:18px"><div class="panel-title">Browser tab / favicon preview <small>06 / touchpoint</small></div><div class="browser-demo"><div class="browser-top"><span class="traffic"></span><div class="tab"><span class="mark tiny"><span class="orbit"><i class="spark"></i></span></span><b>Orbit Nav</b></div></div><div class="urlbar"><span>⌕</span><b>nav.orbit</b><span>·</span><span>your tools, in orbit</span></div></div></section>
+          <div class="footer"><span>Orbit Nav / 轨迹 · visual direction 01</span><span>Designed as a starting point, not a lock-in.</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const buttons = [...document.querySelectorAll('[data-mode]')]
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const mode = button.dataset.mode
+      document.body.classList.toggle('dark', mode === 'dark')
+      buttons.forEach(item => item.classList.toggle('active', item === button))
+    }))
+    document.querySelectorAll('.swatch-chip').forEach(chip => chip.addEventListener('click', async () => {
+      const color = chip.nextElementSibling.nextElementSibling.textContent
+      try { await navigator.clipboard.writeText(color) } catch (_) {}
+      chip.animate([{opacity: .5}, {opacity: 1}], {duration: 260})
+    }))
+  </script>
+</body>
+</html>
