@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "items": [
+    {"id":"github","name":"GitHub","url":"https://github.com","category":"Build","tags":["代码","协作"],"description":"代码托管、Issue 与协作","icon":"⌘","featured":true},
+    {"id":"cloudflare","name":"Cloudflare","url":"https://dash.cloudflare.com","category":"Build","tags":["部署","边缘"],"description":"Pages、Workers 与域名管理","icon":"◌","featured":true},
+    {"id":"linear","name":"Linear","url":"https://linear.app","category":"Build","tags":["项目","Issue"],"description":"轻量又快速的项目管理","icon":"↗"},
+    {"id":"figma","name":"Figma","url":"https://www.figma.com","category":"Design","tags":["设计","原型"],"description":"界面设计与协作白板","icon":"◈","featured":true},
+    {"id":"excalidraw","name":"Excalidraw","url":"https://excalidraw.com","category":"Design","tags":["草图","白板"],"description":"快速画出想法和流程","icon":"✎"},
+    {"id":"framer","name":"Framer","url":"https://www.framer.com","category":"Design","tags":["网站","设计"],"description":"设计并发布精美网站","icon":"✦"},
+    {"id":"chatgpt","name":"ChatGPT","url":"https://chatgpt.com","category":"AI","tags":["问答","研究"],"description":"研究、写作与头脑风暴","icon":"✳","featured":true},
+    {"id":"claude","name":"Claude","url":"https://claude.ai","category":"AI","tags":["写作","代码"],"description":"长文档、代码与深度思考","icon":"✦"},
+    {"id":"perplexity","name":"Perplexity","url":"https://www.perplexity.ai","category":"AI","tags":["搜索","研究"],"description":"带来源的答案式搜索","icon":"⌕"},
+    {"id":"youtube-studio","name":"YouTube Studio","url":"https://studio.youtube.com","category":"Publish","tags":["视频","发布"],"description":"管理视频、数据与评论","icon":"▶","featured":true},
+    {"id":"substack","name":"Substack","url":"https://substack.com","category":"Publish","tags":["Newsletter","写作"],"description":"写作、发布和订阅者管理","icon":"✉"},
+    {"id":"beehiiv","name":"beehiiv","url":"https://www.beehiiv.com","category":"Publish","tags":["Newsletter","增长"],"description":"面向创作者的通讯平台","icon":"◉"},
+    {"id":"google-analytics","name":"Analytics","url":"https://analytics.google.com","category":"Data","tags":["数据","网站"],"description":"观察内容和产品表现","icon":"▥"},
+    {"id":"posthog","name":"PostHog","url":"https://app.posthog.com","category":"Data","tags":["产品","分析"],"description":"产品分析、实验与回放","icon":"☍"},
+    {"id":"observable","name":"Observable","url":"https://observablehq.com","category":"Data","tags":["可视化","数据"],"description":"探索和分享数据故事","icon":"◎"},
+    {"id":"notion","name":"Notion","url":"https://www.notion.so","category":"Read","tags":["笔记","知识库"],"description":"笔记、文档与个人知识库","icon":"N","featured":true},
+    {"id":"readwise","name":"Readwise","url":"https://readwise.io","category":"Read","tags":["阅读","高亮"],"description":"把高亮变成长期记忆","icon":"▤"},
+    {"id":"mdn","name":"MDN","url":"https://developer.mozilla.org","category":"Read","tags":["文档","Web"],"description":"Web 平台权威开发文档","icon":"⌬"}
+  ],
+  "recommendations": [
+    {"id":"r1","title":"AI coding agents 正在改变个人开发流程","source":"Orbit Signal","summary":"从需求拆解到部署，重新设计你的个人开发循环。","url":"https://developer.mozilla.org/en-US/docs/Web"},
+    {"id":"r2","title":"给创作者的轻量内容复盘模板","source":"Creator Notes","summary":"用 15 分钟回看一周内容，找到真正有效的信号。","url":"https://readwise.io"},
+    {"id":"r3","title":"Cloudflare Workers 入门路径","source":"Edge Dispatch","summary":"从静态站点到边缘函数的最短实践路线。","url":"https://developers.cloudflare.com/workers/"}
+  ]
+}
